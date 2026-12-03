@@ -7,8 +7,8 @@ tiles classic Macintosh black-and-white patterns across the whole 160×160 scree
 > The 38 patterns in [`src/pbm/`](src/pbm/) come from
 > [classic-mac-patterns](https://github.com/paulsmith/classic-mac-patterns).
 > Each 8×8 PBM file is decoded at compile time into a 1BPP sprite and drawn as
-> a 20×20 grid. The solid-fill `pattern_00` is skipped, leaving 37 in the
-> rotation.
+> a 20×20 grid. The solid-fill `pattern_00` and blank `pattern_19` are skipped,
+> leaving 36 in the rotation.
 
 ## Controls
 

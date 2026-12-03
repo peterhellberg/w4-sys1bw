@@ -35,8 +35,10 @@ const Palette = enum {
 /// 8x8 1BPP sprite: one byte per row, most significant bit is the leftmost pixel.
 const Pattern = [8]u8;
 
-// pattern_00 is a solid fill, so the cycle starts at pattern_01.
-const pattern_count = 37;
+const pattern_total = 38;
+// pattern_00 is a solid fill and pattern_19 is blank, so both are skipped.
+const skipped_patterns = [_]usize{ 0, 19 };
+const pattern_count = pattern_total - skipped_patterns.len;
 
 /// Decode a P1 (ASCII) PBM into 1BPP sprite data at compile time.
 fn decodePbm(comptime path: []const u8) Pattern {
@@ -76,10 +78,15 @@ fn decodePbm(comptime path: []const u8) Pattern {
 const patterns = blk: {
     var all: [pattern_count]Pattern = undefined;
 
-    for (0..pattern_count) |i| {
-        const path = std.fmt.comptimePrint("pbm/pattern_{d:0>2}.pbm", .{i + 1});
+    var n: usize = 0;
 
-        all[i] = decodePbm(path);
+    for (0..pattern_total) |pattern| {
+        if (std.mem.indexOfScalar(usize, &skipped_patterns, pattern) != null) continue;
+
+        const path = std.fmt.comptimePrint("pbm/pattern_{d:0>2}.pbm", .{pattern});
+
+        all[n] = decodePbm(path);
+        n += 1;
     }
 
     break :blk all;
