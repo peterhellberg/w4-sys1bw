@@ -1,0 +1,17 @@
+.{
+    .name = .w4_sys1bw,
+    .fingerprint = 0x1a2ceed55436d4f2,
+    .version = "0.0.0",
+    .minimum_zig_version = "0.17.1",
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+    .dependencies = .{
+        .w4 = .{
+            .url = "https://github.com/peterhellberg/w4/archive/refs/tags/v0.1.4.tar.gz",
+            .hash = "w4-0.1.4-Mp48JyE-AADDow4vH2DC8VlXmsro13sdF7RSCZiwPUsE",
+        },
+    },
+}
