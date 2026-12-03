@@ -118,12 +118,10 @@ export fn update() void {
 
     if (button.pressed(0, w4.BUTTON_2)) inverted = !inverted;
 
-    if (button.pressed(0, w4.BUTTON_LEFT) or
-        button.pressed(0, w4.BUTTON_RIGHT) or
-        button.pressed(0, w4.BUTTON_UP) or
-        button.pressed(0, w4.BUTTON_DOWN))
-    {
+    if (button.pressed(0, w4.BUTTON_RIGHT) or button.pressed(0, w4.BUTTON_DOWN)) {
         pattern_index = (pattern_index + 1) % patterns.len;
+    } else if (button.pressed(0, w4.BUTTON_LEFT) or button.pressed(0, w4.BUTTON_UP)) {
+        pattern_index = (pattern_index + patterns.len - 1) % patterns.len;
     }
 
     draw();

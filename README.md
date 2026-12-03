@@ -14,7 +14,8 @@ tiles classic Macintosh black-and-white patterns across the whole 160×160 scree
 
 | Input | Action |
 | --- | --- |
-| Arrow keys | Step to the next pattern (wraps around) |
+| Left / Up | Step to the previous pattern (wraps around) |
+| Right / Down | Step to the next pattern (wraps around) |
 | Z / button 1 | Switch to the next palette (wraps around) |
 | X / button 2 | Toggle inverted colors |
 
