@@ -3,11 +3,12 @@
 A [WASM-4](https://wasm4.org/) cart, written in [Zig](https://ziglang.org/), that
 tiles classic Macintosh black-and-white patterns across the whole 160×160 screen.
 
-The 38 patterns in [`src/pbm/`](src/pbm/) come from
-[classic-mac-patterns](https://github.com/paulsmith/classic-mac-patterns). Each
-8×8 PBM file is decoded at compile time into a 1BPP sprite and drawn as a
-20×20 grid. The solid-fill `pattern_00` is skipped, leaving 37 in the
-rotation.
+> [!NOTE]
+> The 38 patterns in [`src/pbm/`](src/pbm/) come from
+> [classic-mac-patterns](https://github.com/paulsmith/classic-mac-patterns).
+> Each 8×8 PBM file is decoded at compile time into a 1BPP sprite and drawn as
+> a 20×20 grid. The solid-fill `pattern_00` is skipped, leaving 37 in the
+> rotation.
 
 ## Controls
 
@@ -18,12 +19,13 @@ rotation.
 | X / button 2 | Toggle inverted colors |
 
 The palettes are two-color [Lospec](https://lospec.com/) palettes:
-[1-bit Monitor Glow](https://lospec.com/palette-list/1bit-monitor-glow),
-[Obra Dinn IBM 8503](https://lospec.com/palette-list/obra-dinn-ibm-8503),
-[MacPaint](https://lospec.com/palette-list/mac-paint),
-[Note 2C](https://lospec.com/palette-list/note-2c),
-[IBM 51](https://lospec.com/palette-list/ibm-51), and
-[Desert Sunset](https://lospec.com/palette-list/desert-sunset).
+
+- [1-bit Monitor Glow](https://lospec.com/palette-list/1bit-monitor-glow)
+- [Obra Dinn IBM 8503](https://lospec.com/palette-list/obra-dinn-ibm-8503)
+- [MacPaint](https://lospec.com/palette-list/mac-paint)
+- [Note 2C](https://lospec.com/palette-list/note-2c)
+- [IBM 51](https://lospec.com/palette-list/ibm-51)
+- [Desert Sunset](https://lospec.com/palette-list/desert-sunset)
 
 ## Development
 
